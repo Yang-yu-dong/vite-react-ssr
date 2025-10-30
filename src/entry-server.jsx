@@ -10,6 +10,14 @@ export const render = async (url) => {
 				<head>
 					<meta charSet="UTF-8"></meta>
 					<link rel="icon" href="/vite.svg" />
+					{/* <script type="module" dangerouslySetInnerHTML={{
+						__html: `import {injectIntoGlobalHook} from "/@react-refresh";
+						injectIntoGlobalHook(window);
+						window.$RefreshReg$ = () => { };
+						window.$RefreshSig$ = () => (type) => type;`
+					}}></script>
+
+					<script type="module" src="/@vite/client"></script> */}
 				</head>
 				<body>
 					<div id="root">
