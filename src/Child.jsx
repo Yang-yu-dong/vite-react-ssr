@@ -1,5 +1,11 @@
+import { useLoaderData } from "react-router"
+
 const Child = () => {
-  return <div> this is Child </div>
+  const {name, content} = useLoaderData()
+  return <div>
+    <h1>{name}</h1>
+    <p>{content}</p>
+  </div>
 }
 
 export default Child

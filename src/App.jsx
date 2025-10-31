@@ -13,15 +13,10 @@ function App() {
         <button onClick={() => setCount((count) => count + 1)}>
           count is {count}
         </button>
-        <Link to={'/child'}>to child</Link>
+        <Link to={'/child'}>to child 1</Link>
         {/* 这里显示router children组件内容 */}
         <div className='children'>
-          <Suspense fallback={'加载中'}>
-            <Routes>
-              <Route path='/' Component={() => <div>parent</div>}></Route>
-              <Route path='/child' Component={Child}></Route>
-            </Routes>
-          </Suspense>
+          <Outlet />
         </div>
       </div>
     </>

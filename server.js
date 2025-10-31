@@ -17,7 +17,7 @@ async function createServer() {
     const url = req.originalUrl
     try {
       const { render } = await vite.ssrLoadModule('/src/entry-server.jsx')
-      const stream = await render(url)
+      const stream = await render(req)
       res.status(200).set({ 'Content-Type': 'text/html' })
       stream.pipe(res)
     } catch (e) {

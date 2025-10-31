@@ -1,13 +1,12 @@
 import { StrictMode } from 'react'
 import { hydrateRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router'
-import App from './App.jsx'
-import './index.css'
+import { RouterProvider, createBrowserRouter } from 'react-router'
+import routes from './routes/index.jsx'
+const router = createBrowserRouter(routes)
 hydrateRoot(
   document.getElementById('root'),
   <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    <RouterProvider router={router}></RouterProvider>
   </StrictMode>
 )
+

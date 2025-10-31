@@ -5,22 +5,17 @@ const Child = React.lazy(() => import('../Child'))
 export default [
   {
     path: '/',
-    Component: <Suspense fallback="加载中">
+    Component: () => <Suspense fallback="加载中">
       <App />
     </Suspense>,
     children: [
       {
         path: '/child',
-        Component: <Suspense fallback="加载中">
+        Component: () => <Suspense fallback="加载中">
           <Child />
         </Suspense>,
         async loader() {
-          return Promise.resolve({
-            data: {
-              name: '服务端渲染',
-              content: '服务端渲染好得狠'
-            }
-          })
+          return fetch('http://127.0.0.1:8080/data.json').then(res => res.json())
         }
       },
     ]
